@@ -80,7 +80,8 @@ You can also specify x/y coordinates, easting/northing, or longitude/latitude.  
 that selects only polygons not containing a specified point.  You can use either of these options as many times as
 you like to select/deselect multiple points.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 -containing percent 50 50 input.tif
 
 As you can see, only the central region has been selected (although it still has a hole in it).  Note the green dot
 in the center.  This is the point that we passed to the `-containing` option.  Points passed to the `-not-containing`
@@ -93,7 +94,8 @@ option are drawn in red.
 Now its time to git rid of the hole in the center.  To do this, simply pass the `-no-donuts` option.
 This fills in all of the holes.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 -containing percent 50 50 -no-donuts input.tif
 
 ![tracer report](airphoto-nodonuts.png)
 
@@ -105,7 +107,8 @@ the `-pinch-excursions` option, although it can be quite slow and may possibly e
 results are shown below, but for the final run I am not going to use this option.  Since this image will be part of a mosaic, the hope
 is that any regions that I leave out now will be filled in by another image.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -pinch-excursions input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 -containing percent 50 50 -no-donuts -pinch-excursions input.tif
 
 ![tracer report](airphoto-pinch.png)
 
@@ -115,7 +118,9 @@ Now it is time to save the results.  To save a shapefile containing easting/nort
 `-out-cs en -ogr-out region.shp`.  You can also use x/y coordinates or lon/lat coordinates, and you can output
 WKT instead of shapefile if you prefer.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -out-cs en -ogr-out region.shp input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 -containing percent 50 50 -no-donuts \
+		-out-cs en -ogr-out region.shp input.tif
 
 By default, the complexity of the shapefile is reduced by removing as many
 vertices as possible without messing up the border by more than 2 pixels.  This
@@ -139,7 +144,9 @@ When the goal is to produce a bitmap mask, it does not make sense to do the
 polygon simplification step.  So use the option `-dp-toler 0` to turn that off.
 Here is the full command:
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -dp-toler 0 -mask-out mask.pbm input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 -containing percent 50 50 -no-donuts \
+		-dp-toler 0 -mask-out mask.pbm input.tif
 
 To convert it to a PNG (which GDAL can read):
 
