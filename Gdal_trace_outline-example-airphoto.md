@@ -54,3 +54,17 @@ represent the holes of the polygons (so the area within the red borders is
 *not* part of the selected region).
 
 ![tracer report](airphoto-ndvrange.png)
+---
+
+As you can see, there is a bit of a problem now.  By excluding the color range `0..100`, a lot of regions that should
+be valid have been removed.  Also, near the bottom corner, there are little islands that have been selected.  I think these
+are mountains that were bright enough that they shone through the dark border that was placed around the image (but I have
+no idea how this image was produced in reality).
+
+To fix both of these problems (the little holes and the little islands), pass the option `-min-ring-area 1000`.  This
+will remove all holes and islands that are smaller than 1000 pixels.  Getting rid of these also decreases the amount
+of work the script must do when you start using more complicated options.
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 1000 input.tif`
+
+![tracer report](airphoto-minarea.png)
