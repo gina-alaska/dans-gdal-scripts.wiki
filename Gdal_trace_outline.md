@@ -2,7 +2,7 @@
 
 ## Examples
 
-* [Aerial photo: select valid region](Gdal_trace_outline-example-airphoto)
+* [Aerial photo: select valid region](Tracing-out-valid-region-of-an-aerial-photo)
 
 ## Synopsis
 
