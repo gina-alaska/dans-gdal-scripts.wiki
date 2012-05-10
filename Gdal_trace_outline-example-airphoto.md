@@ -54,6 +54,7 @@ represent the holes of the polygons (so the area within the red borders is
 *not* part of the selected region).
 
 ![tracer report](airphoto-ndvrange.png)
+
 ---
 
 As you can see, there is a bit of a problem now.  By excluding the color range `0..100`, a lot of regions that should
@@ -68,3 +69,16 @@ of work the script must do when you start using more complicated options.
 `gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 input.tif`
 
 ![tracer report](airphoto-minarea.png)
+
+---
+
+Almost there!  It is now down to two contiguous regions: the central image and the thin border that surrounds it.
+To select just the image, pass the `-containing percent 50 50` option.  This will select only the polygon that
+contains the point that is located at 50% of the image width and 50% of the image height (i.e. the center of the image).
+You can also specify x/y coordinates, easting/northing, or longitude/latitude.  There is also a `-not-containing` option
+that selects only polygons not containing a specified point.  You can use either of these options as many times as
+you like to select/deselect multiple points.
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 input.tif`
+
+![tracer report](airphoto-containing.png)
