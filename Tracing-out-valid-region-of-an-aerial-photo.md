@@ -41,7 +41,7 @@ You can see that only the central portion remains.
 Now it is time to deselect the dark border around the image.  Unfortunately, it is not really
 all that dark, and so a rather wide range of no-data values needs to be used.  In fact, in order
 to completely separate the central image from the thin white border that surrounds it, it is necessary
-to exlude values in the `0..100` range:
+to exclude values in the `0..100` range:
 
 `gdal_trace_outline -ndv 0..100 -ndv 255 -report report.ppm input.tif`
 
@@ -55,7 +55,7 @@ represent the holes of the polygons (so the area within the red borders is
 
 ![tracer report](airphoto-ndvrange.png)
 
----
+## Polygon filtering
 
 As you can see, there is a bit of a problem now.  By excluding the color range `0..100`, a lot of regions that should
 be valid have been removed.  Also, near the bottom corner, there are little islands that have been selected.  I think these
@@ -108,7 +108,7 @@ is that any regions that I leave out now will be filled in by another image.
 
 ![tracer report](airphoto-pinch.png)
 
----
+## Saving the results
 
 Now it is time to save the results.  To save a shapefile containing easting/northing values, use the option
 `-out-cs en -ogr-out region.shp`.  You can also use x/y coordinates or lon/lat coordinates, and you can output
@@ -142,7 +142,7 @@ Here is the full command:
 
 To convert it to a PNG (which GDAL can read):
 
-`pnmtopng &lt; mask.pbm &gt; mask.png`
+`pnmtopng < mask.pbm > mask.png`
 
 Here is what it looks like:
 
