@@ -61,10 +61,10 @@ be valid have been removed.  Also, near the bottom corner, there are little isla
 are mountains that were bright enough that they shone through the dark border that was placed around the image (but I have
 no idea how this image was produced in reality).
 
-To fix both of these problems (the little holes and the little islands), pass the option `-min-ring-area 1000`.  This
-will remove all holes and islands that are smaller than 1000 pixels.  Getting rid of these also decreases the amount
+To fix both of these problems (the little holes and the little islands), pass the option `-min-ring-area 10000`.  This
+will remove all holes and islands that are smaller than 10000 pixels.  Getting rid of these also decreases the amount
 of work the script must do when you start using more complicated options.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 1000 input.tif`
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 input.tif`
 
 ![tracer report](airphoto-minarea.png)
