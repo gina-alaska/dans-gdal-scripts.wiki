@@ -95,3 +95,63 @@ This fills in all of the holes.
 `gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts input.tif`
 
 ![tracer report](airphoto-nodonuts.png)
+
+---
+
+And there you have it!  Only the desired region is selected.  Of course we still have to output the mask or shapefile, which will
+be next.  Also, there are some "inverse peninsulas" that have eaten into the image.  This can be fixed to some extent by using
+the `-pinch-excursions` option, although it can be quite slow and may possibly end up including a bit of the no-data regions.  The
+results are shown below, but for the final run I am not going to use this option.  Since this image will be part of a mosaic, the hope
+is that any regions that I leave out now will be filled in by another image.
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -pinch-excursions input.tif`
+
+![tracer report](airphoto-pinch.png)
+
+---
+
+Now it is time to save the results.  To save a shapefile containing easting/northing values, use the option
+`-out-cs en -ogr-out region.shp`.  You can also use x/y coordinates or lon/lat coordinates, and you can output
+WKT instead of shapefile if you prefer.
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -out-cs en -ogr-out region.shp input.tif`
+
+By default, the complexity of the shapefile is reduced by removing as many
+vertices as possible without messing up the border by more than 2 pixels.  This
+tolerance can be configured via the `-dp-toler` option, or you can use
+`-dp-toler 0` to skip this step and end up with a shapefile that traces around
+each individual pixel.
+
+If two parts of a polygon touch each other on a single corner, one of them
+will have the very edge of the corner beveled off to avoid self-intersection.
+This is done because many programs choke when a polygon ring touches itself on
+a single point.  You can turn this off by using the `-bevel-size 0` option.
+
+---
+
+Maybe instead of a shapefile, you would rather have a bitmap that represents
+the mask.  For this, use the `-mask-out` option.  The output format is `pbm`
+but you can convert it to whatever you like by using the `pnmto*` commands of
+netpbm library which is available on most systems.
+
+When the goal is to produce a bitmap mask, it does not make sense to do the
+polygon simplification step.  So use the option `-dp-toler 0` to turn that off.
+Here is the full command:
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts -dp-toler 0 -mask-out mask.pbm input.tif`
+
+To convert it to a PNG (which GDAL can read):
+
+`pnmtopng &lt; mask.pbm &gt; mask.png`
+
+Here is what it looks like:
+
+![tracer report](airphoto-mask.png)
+
+---
+
+Unfortunately I don't have a tool available that will combine the original
+image with the make, blacking out regions not in the mask.  I think you can
+do this with netpbm if you are tricky enough.  My `gdal_merge_vrt` script
+can add the mask as an alpha channel, but from there I don't know how to
+actually blacken the removed pixels.
