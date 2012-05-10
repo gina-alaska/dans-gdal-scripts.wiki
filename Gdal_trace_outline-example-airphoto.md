@@ -2,7 +2,13 @@
 
 ## Intro
 
-Here is the image.  There are a number of issues with this image which prevent it from being used in a mosaic.  Around the photograph there is text, a stopwatch, perhaps some fiducial markers, and a sticker.  Around that is a thin white border.  This has been warped to correct for the shape of the terrain, and then a black border has been added.  For some reason, a white border has been added around that.  Who knows why.  The goal is to create a mask of just the pixels which represent Earth.
+Here is the image.  There are a number of issues with this image which prevent
+it from being used in a mosaic.  Around the photograph there is text, a
+stopwatch, perhaps some fiducial markers, and a sticker.  Around that is a thin
+white border (but not 255 white, that would be too easy).  This has been warped
+to correct for the shape of the terrain, and then a black border has been
+added.  For some reason, a white border has been added around that.  Who knows
+why.  The goal is to create a mask of just the pixels which represent Earth.
 
 ![the aerial photo](airphoto-rgb.jpg)
 
@@ -20,8 +26,31 @@ invalid points.  The yellow lines represent the outlines that the tracer has fou
 
 ![tracer report](airphoto-ndv0.png)
 
+---
+
 To remove the white border, specify a second no-data value of 255.
 
 `gdal_trace_outline -ndv 0 -ndv 255 -report report.ppm input.tif`
 
+You can see that only the central portion remains.
+
 ![tracer report](airphoto-ndv0,255.png)
+
+---
+
+Now it is time to deselect the dark border around the image.  Unfortunately, it is not really
+all that dark, and so a rather wide range of no-data values needs to be used.  In fact, in order
+to completely separate the central image from the thin white border that surrounds it, it is necessary
+to exlude values in the `0..100` range:
+
+`gdal_trace_outline -ndv 0..100 -ndv 255 -report report.ppm input.tif`
+
+In order to exclude the thin white border, we could exclude the `200..255` color range, but unfortunately
+this would also exclude all of the snow-covered mountains.  So we deal with the border later on.
+
+Below is the report from this iteration.  Again the yellow borders represent
+the outlines found by the tracer.  But now there are also red borders.  These
+represent the holes of the polygons (so the area within the red borders is
+*not* part of the selected region).
+
+![tracer report](airphoto-ndvrange.png)
