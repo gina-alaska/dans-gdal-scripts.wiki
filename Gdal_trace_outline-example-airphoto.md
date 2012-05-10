@@ -20,7 +20,7 @@ First, specify that black (0) is a no-data value by running:
 
 The `-report` option produces a preview image showing what the tracer found.
 No other output options have been specified so far, so the report is the only
-thing produced for now.
+thing produced for now.  Only `ppm` format is supported for reports.
 The cyan regions represent input points that are considered valid, and black represents
 invalid points.  The yellow lines represent the outlines that the tracer has found.
 
@@ -81,4 +81,17 @@ you like to select/deselect multiple points.
 
 `gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 input.tif`
 
+As you can see, only the central region has been selected (although it still has a hole in it).  Note the green dot
+in the center.  This is the point that we passed to the `-containing` option.  Points passed to the `-not-containing`
+option are drawn in red.
+
 ![tracer report](airphoto-containing.png)
+
+---
+
+Now its time to git rid of the hole in the center.  To do this, simply pass the `-no-donuts` option.
+This fills in all of the holes.
+
+`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 -containing percent 50 50 -no-donuts input.tif`
+
+![tracer report](airphoto-nodonuts.png)
