@@ -66,7 +66,8 @@ To fix both of these problems (the little holes and the little islands), pass th
 will remove all holes and islands that are smaller than 10000 pixels.  Getting rid of these also decreases the amount
 of work the script must do when you start using more complicated options.
 
-`gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm -min-ring-area 10000 input.tif`
+	gdal_trace_outline -ndv 0..100 -ndv 250..255 -report report.ppm \
+		-min-ring-area 10000 input.tif
 
 ![tracer report](airphoto-minarea.png)
 
@@ -132,7 +133,7 @@ a single point.  You can turn this off by using the `-bevel-size 0` option.
 Maybe instead of a shapefile, you would rather have a bitmap that represents
 the mask.  For this, use the `-mask-out` option.  The output format is `pbm`
 but you can convert it to whatever you like by using the `pnmto*` commands of
-netpbm library which is available on most systems.
+the netpbm library which is available on most systems.
 
 When the goal is to produce a bitmap mask, it does not make sense to do the
 polygon simplification step.  So use the option `-dp-toler 0` to turn that off.
@@ -151,7 +152,7 @@ Here is what it looks like:
 ---
 
 Unfortunately I don't have a tool available that will combine the original
-image with the make, blacking out regions not in the mask.  I think you can
+image with the mask, blacking out regions not in the mask.  I think you can
 do this with netpbm if you are tricky enough.  My `gdal_merge_vrt` script
 can add the mask as an alpha channel, but from there I don't know how to
 actually blacken the removed pixels.
