@@ -163,3 +163,9 @@ image with the mask, blacking out regions not in the mask.  I think you can
 do this with netpbm if you are tricky enough.  My `gdal_merge_vrt` script
 can add the mask as an alpha channel, but from there I don't know how to
 actually blacken the removed pixels.
+
+---
+
+Comment by dshean, 6/30/2012:
+
+Great tutorial Dan.  I've always had do tackle this problem manually, and it's never fun.  The last part should be pretty easy to accomplish.  Scale the values in your mask (e.g. DN/255) so the valid regions have a value of 1 and nodata regions are still 0, then multiply the mask and the original dataset.  This can be done with gdal_calc.py, numpy, or your favorite raster calculator.
