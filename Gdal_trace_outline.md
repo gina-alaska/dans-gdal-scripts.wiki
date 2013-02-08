@@ -81,13 +81,13 @@
 	Examples:
 
 	Inspect image and output contour of data region:
-	gdal_trace_outline raster.tif -nodataval 0 -erosion -out-cs ll -wkt-out outline.wkt
+	gdal_trace_outline raster.tif -ndv 0 -erosion -out-cs ll -wkt-out outline.wkt
 
 	Same as above but polygon actually follows border pixel-by-pixel:
-	gdal_trace_outline raster.tif -nodataval 0 -dp-toler 0 -out-cs ll -wkt-out outline.wkt
+	gdal_trace_outline raster.tif -ndv  0 -dp-toler 0 -out-cs ll -wkt-out outline.wkt
 
 	Output ESRI Shapefile in projection of input image:
-	gdal_trace_outline raster.tif -nodataval 0 -erosion -out-cs en -ogr-out outline.shp
+	gdal_trace_outline raster.tif -ndv 0 -erosion -out-cs en -ogr-out outline.shp
 
 	Generate one shape for each value in input image:
 	gdal_trace_outline raster.tif -classify -out-cs en -ogr-out outline.shp
