@@ -3,7 +3,7 @@
 ## About
 
 This program combines the color from low resolution bands with the texture from a high
-resolution banchromatic band.  It works well with Landsat 7, hence the name, however it can be
+resolution panchromatic band.  It works well with Landsat 7, hence the name, however it can be
 applied to other sensors as well.  The algorithm is primitive, but judging from a few
 experiments it seems to work as well or better than competitors (and it is very fast).
 
@@ -33,17 +33,17 @@ experiments it seems to work as well or better than competitors (and it is very 
 I don't remember where this algorithm came from.
 If you know the name for this or have a paper I can cite let me know!
 The inputs consist of low resolution color bands, a high resolution panchromatic band,
-and low resolution bands for building a simulated panchromatic band.
+and low resolution bands used for building a simulated panchromatic band.
 Suppose the program is invoked like
 
-        gdal_landsat_pansharp -rgb landsat3.tif -rgb landsat2.tif -rgb landsat1.tif \
-          -lum landsat2.tif 0.25 -lum landsat3.tif 0.23 -lum landsat4.tif 0.52 \
-          -pan landsat8.tif -ndv 0 -o out.tif
+   gdal_landsat_pansharp -rgb landsat3.tif -rgb landsat2.tif -rgb landsat1.tif \
+     -lum landsat2.tif 0.25 -lum landsat3.tif 0.23 -lum landsat4.tif 0.52 \
+     -pan landsat8.tif -ndv 0 -o out.tif
 
 Or equivalently, if you have three bands per file,
 
-        gdal_landsat_pansharp -rgb lansat321.tif -lum landsat234.tif 0.25 0.23 0.52 \
-          -pan landsat8.tif -ndv 0 -o out.tif
+   gdal_landsat_pansharp -rgb lansat321.tif -lum landsat234.tif 0.25 0.23 0.52 \
+     -pan landsat8.tif -ndv 0 -o out.tif
 
 In this example bands 3, 2, and 1 are used for red, green, and blue.  Bands 2, 3, and 4 are
 used to make the simulated panchromatic band, with weighting factors 0.25, 0.23, and 0.52.
@@ -56,7 +56,7 @@ pan band.
 
 All of the low resolution bands are scaled up to match the resolution of the panchromatic band,
 using cubic interpolation.
-The bands passed to the '-lum' parameter get combined with the given weights to produce a
+The bands passed to the '-lum' parameter get combined using the given weights to produce a
 simulated panchromatic band.
 The coefficients must be chosen in order to simulate the spectral response of the panchromatic
 band (see the paper linked to above for more details).
@@ -79,9 +79,9 @@ What we need is to take from the pan band not the brightness but rather the text
 Compute the ratio of the pan band versus a simulated low resolution version of the pan band.
 Call this the "texture" (there may be a technical name, but I don't know it).
 Notice that multiplying the texture times the low res simulated pan band would just bring you
-back to the high res pan band.  Similarly, multiplying the texture times one of the red, green,
-or blue bands gives something resembling what that band "would have" looked like if it was high
-res.  Or so goes the intuition.
+back to the high res pan band (since multiplying undoes dividing).  Similarly, multiplying the
+texture times one of the red, green, or blue bands gives something resembling what that band
+"would have" looked like if it was high res.  Or so goes the intuition.
 
 Now, at this point you may be wondering, as I am now, why it is necessary to make the simulated
 panchromatic band by mixing together some low resolution bands.  It seems like a blurred version
