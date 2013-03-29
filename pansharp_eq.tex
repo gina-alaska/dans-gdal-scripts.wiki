@@ -1,0 +1,23 @@
+% Process this file as follows:
+% pdflatex pansharp_eq.tex 
+% pdfcrop pansharp_eq.pdf pansharp_eq_crop.pdf
+% pdf2svg pansharp_eq_crop.pdf pansharp_eq.svg
+
+\documentclass{article}
+
+\usepackage{amsthm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{bm} % bold math
+
+\begin{document}
+	\thispagestyle{empty}
+
+	\begin{align*}
+		O_{\textrm{red}}   &= B_3 \cdot \frac{P}{0.25 \cdot B_2 + 0.23 \cdot B_3 + 0.52 \cdot B_4}
+		\\
+		O_{\textrm{green}} &= B_2 \cdot \frac{P}{0.25 \cdot B_2 + 0.23 \cdot B_3 + 0.52 \cdot B_4}
+		\\
+		O_{\textrm{blue}}  &= B_1 \cdot \frac{P}{0.25 \cdot B_2 + 0.23 \cdot B_3 + 0.52 \cdot B_4}
+	\end{align*}
+\end{document}

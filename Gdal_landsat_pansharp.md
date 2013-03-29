@@ -48,4 +48,7 @@ These numbers work well for Landsat 7.
 They came from [this paper](http://www.dpi.inpe.br/~leila/publications/boggione2003spb.pdf).
 
 All of the low resolution bands are scaled up to match the resolution of the panchromatic band,
-using cubic interpolation.  Let $P$ be the panchromatic band and let $$B_n$$ be band $n$.
+using cubic interpolation.  Let P be the panchromatic band, let B be the other input bands, and
+let O be the output bands.  With the parameters from the example above, the output is
+
+![an equation](pansharp_eq.svg)
