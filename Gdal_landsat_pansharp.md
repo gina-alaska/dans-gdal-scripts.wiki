@@ -36,14 +36,14 @@ The inputs consist of low resolution color bands, a high resolution panchromatic
 and low resolution bands used for building a simulated panchromatic band.
 Suppose the program is invoked like
 
-   gdal_landsat_pansharp -rgb landsat3.tif -rgb landsat2.tif -rgb landsat1.tif \
-     -lum landsat2.tif 0.25 -lum landsat3.tif 0.23 -lum landsat4.tif 0.52 \
-     -pan landsat8.tif -ndv 0 -o out.tif
+       gdal_landsat_pansharp -rgb landsat3.tif -rgb landsat2.tif -rgb landsat1.tif \
+         -lum landsat2.tif 0.25 -lum landsat3.tif 0.23 -lum landsat4.tif 0.52 \
+         -pan landsat8.tif -ndv 0 -o out.tif
 
 Or equivalently, if you have three bands per file,
 
-   gdal_landsat_pansharp -rgb lansat321.tif -lum landsat234.tif 0.25 0.23 0.52 \
-     -pan landsat8.tif -ndv 0 -o out.tif
+       gdal_landsat_pansharp -rgb lansat321.tif -lum landsat234.tif 0.25 0.23 0.52 \
+         -pan landsat8.tif -ndv 0 -o out.tif
 
 In this example bands 3, 2, and 1 are used for red, green, and blue.  Bands 2, 3, and 4 are
 used to make the simulated panchromatic band, with weighting factors 0.25, 0.23, and 0.52.
