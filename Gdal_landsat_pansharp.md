@@ -51,4 +51,4 @@ All of the low resolution bands are scaled up to match the resolution of the pan
 using cubic interpolation.  Let P be the panchromatic band, let B be the other input bands, and
 let O be the output bands.  With the parameters from the example above, the output is
 
-![an equation](pansharp_eq.svg)
+![an equation](pansharp_eq.png)
