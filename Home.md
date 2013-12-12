@@ -1,6 +1,6 @@
 Welcome to the dans-gdal-scripts wiki!  Feel free to help contribute.
 
-[[gdal_contrast_stretch]] -Contrast stretch and conversion from 16-bit to 8-bit
+[[Gdal-contrast-stretch]] -Contrast stretch and conversion from 16-bit to 8-bit
 
 [[gdal_dem2rgb]] - Generate hillshaded images from DEMs
 
