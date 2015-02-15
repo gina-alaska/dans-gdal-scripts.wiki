@@ -21,5 +21,6 @@ Input can be any integer or floating type (but not complex).  Output is 8-bit.
 For example:
 
 ```
-gdal_contrast_stretch -ndv 0 -percentile-range 0.02 0.98 rgb-654-16bit.vrt rgb-654-8bit.tif
+gdal_contrast_stretch -ndv 0 -percentile-range 0.02 0.98 \
+     rgb-654-16bit.vrt rgb-654-8bit.tif
 ```
